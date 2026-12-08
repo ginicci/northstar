@@ -1,3 +1,11 @@
+import Link from 'next/link'
+
+const links = [
+  { label: 'Contact', href: 'mailto:hello@ginicci.com' },
+  { label: 'Press', href: 'mailto:press@ginicci.com' },
+  { label: 'Privacy', href: '/privacy' },
+]
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">
@@ -14,17 +22,13 @@ export function SiteFooter() {
           © {new Date().getFullYear()} Ginicci. Built for meaningful growth.
         </p>
 
-        <div className="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
-          <a href="#" className="transition-colors hover:text-foreground">
-            LinkedIn
-          </a>
-          <a href="#" className="transition-colors hover:text-foreground">
-            X
-          </a>
-          <a href="#about" className="transition-colors hover:text-foreground">
-            Privacy
-          </a>
-        </div>
+        <nav aria-label="Footer" className="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
+          {links.map((link) => (
+            <Link key={link.label} href={link.href} className="inline-flex min-h-11 items-center transition-colors hover:text-foreground">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   )

@@ -73,7 +73,12 @@ export function Portfolio() {
           {ventures.map((v) => (
             <a
               key={v.name}
-              href="#contact"
+              href={
+                v.name === 'Northstar'
+                  ? '#products'
+                  : `mailto:ventures@ginicci.com?subject=${encodeURIComponent(`${v.name} inquiry`)}`
+              }
+              aria-label={v.name === 'Northstar' ? 'View Northstar plans' : `Ask about ${v.name}`}
               className="group flex flex-col justify-between gap-10 bg-background p-6 transition-colors hover:bg-muted"
             >
               <div className="flex items-start justify-between">
