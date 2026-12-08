@@ -98,8 +98,8 @@ export function AgentNetwork() {
               <button type="button" onClick={() => setPlaying((value) => !value)} className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition hover:border-accent hover:text-accent" aria-label={playing ? "Pause visualization" : "Play visualization"}>
                 {playing ? <Pause className="size-4 fill-current" aria-hidden /> : <Play className="size-4 fill-current" aria-hidden />}
               </button>
-              <div className="flex overflow-hidden rounded-lg border border-white/10 p-1" aria-label="Animation speed">
-                {speeds.map((value) => <button key={value} type="button" onClick={() => setSpeed(value)} className={`min-w-12 rounded-md px-3 py-2 font-mono text-xs transition ${speed === value ? "bg-white/10 text-white" : "text-white/45 hover:text-white"}`}>x{value}</button>)}
+              <div role="group" className="flex overflow-hidden rounded-lg border border-white/10 p-1" aria-label="Animation speed">
+                {speeds.map((value) => <button key={value} type="button" aria-pressed={speed === value} onClick={() => setSpeed(value)} className={`h-11 min-w-12 touch-manipulation rounded-md px-3 font-mono text-xs transition ${speed === value ? "bg-white/10 text-white" : "text-white/45 hover:text-white"}`}>x{value}</button>)}
               </div>
             </div>
           </div>

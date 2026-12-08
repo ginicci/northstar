@@ -1,4 +1,4 @@
-import { createCheckoutSession } from '@/app/actions/stripe'
+import { PlanCheckoutButton } from '@/components/plan-checkout-button'
 import { formatPrice, PRODUCTS } from '@/lib/products'
 
 export function Pricing() {
@@ -18,16 +18,13 @@ export function Pricing() {
               <p className="mt-4 min-h-14 text-sm leading-6 text-muted-foreground">{product.description}</p>
               <div className="mt-9 grid gap-2 border-t border-border pt-5 sm:grid-cols-3">
                 {product.plans.map((plan) => (
-                  <form key={plan.id} action={createCheckoutSession}>
-                    <input type="hidden" name="productId" value={product.id} />
-                    <input type="hidden" name="planId" value={plan.id} />
-                    <input type="hidden" name="returnPath" value="/#products" />
-                    <button className="group flex w-full flex-col border border-border px-4 py-4 text-left transition-colors hover:border-primary hover:bg-accent" type="submit">
-                      <span className="text-xs text-muted-foreground">{plan.label}</span>
-                      <span className="mt-2 text-sm font-medium text-primary">{formatPrice(plan.priceInCents, plan.interval)}</span>
-                      <span className="mt-3 text-xs text-muted-foreground transition-colors group-hover:text-foreground">Purchase →</span>
-                    </button>
-                  </form>
+                  <PlanCheckoutButton
+                    key={plan.id}
+                    productId={product.id}
+                    planId={plan.id}
+                    label={plan.label}
+                    price={formatPrice(plan.priceInCents, plan.interval)}
+                  />
                 ))}
               </div>
             </article>
